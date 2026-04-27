@@ -4,6 +4,9 @@ set(MINIAUDIO_DIR ${miniaudio_SOURCE_DIR})
 
 add_library(hoss_engine STATIC
   private/Application.cpp
+  private/world/EntityPool.cpp
+  private/world/EntityFactory.cpp
+  private/world/World.cpp
 
   private/rendering/imgui_impl_bgfx.cpp
 )
