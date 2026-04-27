@@ -1,0 +1,19 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+SortIncludes: CaseInsensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^<hoss/'
+    Priority: 1
+  - Regex: '^<SDL3'
+    Priority: 2
+  - Regex: '^<bgfx'
+    Priority: 2
+  - Regex: '^<'
+    Priority: 3
+  - Regex: '.*'
+    Priority: 4
+
+PointerAlignment: Left
+ReferenceAlignment: Left
