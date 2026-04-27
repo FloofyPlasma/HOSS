@@ -1,8 +1,10 @@
 #include <hoss/Application.hpp>
+#include <hoss/World.hpp>
 
 #include <bgfx/bgfx.h>
 #include <SDL3/SDL.h>
 
+#include <algorithm>
 #include <backends/imgui_impl_sdl3.h>
 #include <imgui.h>
 #include <spdlog/spdlog.h>
@@ -52,7 +54,8 @@ static bgfx::NativeWindowHandleType::Enum GetNativeWindowHandleType() {
   return bgfx::NativeWindowHandleType::Default;
 }
 
-Application::Application(const AppConfig& config) : m_config(config) {}
+Application::Application(const AppConfig& config)
+    : m_config(config), m_world(std::make_unique<World>()) {}
 
 Application::~Application() { Shutdown(); }
 
@@ -157,6 +160,12 @@ void Application::PollEvents(bool& running) {
 }
 
 void Application::BeginFrame() {
+  const TimePoint now = Clock::now();
+  m_dt = std::chrono::duration<float>(now - m_lastFrameTime).count();
+
+  constexpr float MAX_DT = 1.f / 20.f;
+  m_dt = std::min(m_dt, MAX_DT);
+
   ImGui_ImplBgfx_NewFrame();
   ImGui_ImplSDL3_NewFrame();
   ImGui::NewFrame();
@@ -175,6 +184,8 @@ void Application::Run() {
   while (m_running) {
     PollEvents(m_running);
     BeginFrame();
+
+    m_world->Update(m_dt);
 
 #ifdef HOSS_DEBUG
     ImGui::ShowDemoWindow();

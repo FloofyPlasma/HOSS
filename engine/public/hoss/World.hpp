@@ -33,7 +33,7 @@ public:
     return dynamic_cast<TEntity*>(Resolve(handle));
   }
 
-  void Update();
+  void Update(float dt);
 
   [[nodiscard]] std::uint32_t EntityCount() const;
 

@@ -29,11 +29,11 @@ public:
 
   void FlushPendingDestroy();
 
-  template <typename Fn> void ForEach(Fn&& fn) {
+  template <typename Fn> void ForEach(float dt, Fn&& fn) {
     for (std::uint32_t i = 0; i < MAX_ENTITIES; ++i) {
       Slot& slot = m_slots[i];
       if (slot.entity)
-        fn(*slot.entity);
+        fn(*slot.entity, dt);
     }
   }
 

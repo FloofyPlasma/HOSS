@@ -44,10 +44,10 @@ Entity* World::Resolve(Handle<Entity> handle) const {
   return m_pool->Resolve(handle);
 }
 
-void World::Update() {
-  m_pool->ForEach([](Entity& entity) {
+void World::Update(float dt) {
+  m_pool->ForEach(dt, [](Entity& entity, float delta_time) {
     if (!entity.IsPendingDestroy())
-      entity.Think();
+      entity.Think(delta_time);
   });
 
   m_pool->FlushPendingDestroy();

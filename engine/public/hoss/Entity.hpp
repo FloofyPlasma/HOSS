@@ -4,6 +4,7 @@
 #include <hoss/Handle.hpp>
 
 #include <string_view>
+#include <tuple>
 
 namespace hoss {
 class World;
@@ -19,7 +20,7 @@ public:
   Entity& operator=(Entity&&) = delete;
 
   virtual void Spawn() {}
-  virtual void Think() {}
+  virtual void Think(float dt) { (void)dt; }
   virtual void OnTouch(Entity* other) { (void)other; }
   virtual void OnUse(Entity* other) { (void)other; }
   virtual void OnDestroy() {}
@@ -35,6 +36,8 @@ public:
   void Destroy() { m_pendingDestroy = true; }
 
   [[nodiscard]] bool IsPendingDestroy() const { return m_pendingDestroy; }
+
+  static constexpr auto PROPERTIES = std::make_tuple();
 
 private:
   friend class EntityPool;
