@@ -5,6 +5,8 @@ if(HOSS_CLANG_TIDY)
 
   if(NOT CLANG_TIDY_EXE)
     message(WARNING "clang-tidy requested but not found")
+    function(hoss_enable_tidy target)
+    endfunction()
   else()
     message(STATUS "clang-tidy enabled: ${CLANG_TIDY_EXE}")
     set(HOSS_TIDY_OPTIONS

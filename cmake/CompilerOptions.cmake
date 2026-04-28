@@ -13,7 +13,7 @@ target_compile_options(hoss_compiler_options INTERFACE
 )
 
 target_compile_definitions(hoss_compiler_options INTERFACE
-  $<$<CONFIG:Debug>:HOSS_DEBUG>
+  $<$<CONFIG:Debug>:HOSS_DEBUG HOSS_DEBUG_INFO>
   $<$<CONFIG:Release>:HOSS_RELEASE>
   $<$<CONFIG:RelWithDebInfo>:HOSS_RELEASE HOSS_DEBUG_INFO>
 
