@@ -68,3 +68,9 @@ CPMAddPackage(
   GIT_TAG 0.11.25
   DOWNLOAD_ONLY YES
 )
+
+CPMAddPackage(
+  NAME magic_enum
+  GITHUB_REPOSITORY Neargye/magic_enum
+  GIT_TAG v0.9.7
+)

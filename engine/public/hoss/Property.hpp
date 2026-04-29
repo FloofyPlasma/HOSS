@@ -1,6 +1,7 @@
 #ifndef HOSS_PROPERTY_HPP
 #define HOSS_PROPERTY_HPP
 
+#include <magic_enum/magic_enum.hpp>
 #include <string_view>
 #include <tuple>
 
@@ -9,6 +10,7 @@ namespace hoss {
 template <typename TEntity, typename TValue> struct PropDescriptor {
   using EntityType = TEntity;
   using ValueType = TValue;
+  using IsEnum = std::is_enum<TValue>;
 
   TValue TEntity::* m_ptr;
   std::string_view m_name;
@@ -49,6 +51,34 @@ template <typename TEntity, typename TValue> struct PropDescriptor {
   }
 
   void ResetToDefault(TEntity& entity) const { entity.*m_ptr = m_default; }
+
+  [[nodiscard]] static constexpr auto EnumNames()
+    requires std::is_enum_v<TValue>
+  {
+    return magic_enum::enum_names<TValue>();
+  }
+
+  [[nodiscard]] static constexpr auto EnumValues()
+    requires std::is_enum_v<TValue>
+  {
+    return magic_enum::enum_values<TValue>();
+  }
+
+  [[nodiscard]] std::string_view GetEnumName(const TEntity& entity) const
+    requires std::is_enum_v<TValue>
+  {
+    return magic_enum::enum_name(Get(entity));
+  }
+
+  [[nodiscard]] bool SetByName(TEntity& entity, std::string_view name) const
+    requires std::is_enum_v<TValue>
+  {
+    auto value = magic_enum::enum_cast<TValue>(name);
+    if (!value.has_value())
+      return false;
+    Set(entity, *value);
+    return true;
+  }
 };
 
 template <typename TEntity, typename TValue>

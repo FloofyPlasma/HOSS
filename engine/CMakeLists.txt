@@ -24,6 +24,7 @@ target_link_libraries(hoss_engine
   PUBLIC
     hoss::compiler_options
     # glm::glm
+    magic_enum::magic_enum
   PRIVATE
     SDL3::SDL3
     bgfx
